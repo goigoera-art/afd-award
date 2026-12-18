@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
+  --font-body: var(--font-onest), system-ui, sans-serif;
+  --color-ink: #0c0c0f;
+  --color-graphite: #141418;
+  --color-plate: #1b1b21;
+  --color-line: #2c2c35;
+  --color-silver: #c9ccd6;
+  --color-mute: #8b8e9b;
+  --color-violet: #8b5cf6;
+  --color-violet-deep: #5b21b6;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  background: var(--color-ink);
+  color: #e9eaf0;
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #8b5cf6; color: #fff; }
+
+/* Хромированный текст */
+.chrome-text {
+  background: linear-gradient(180deg, #ffffff 0%, #d9dce5 34%, #7b7f8d 50%, #c7cad4 53%, #f4f5f8 78%, #a3a7b3 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.outline-num { -webkit-text-stroke: 1.5px #3a3a46; color: transparent; }
+
+/* Мелкая сетка-«бумага» церемонии: один тонкий фон, а не россыпь эффектов */
+.grain { background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 1px, transparent 1px 9px); }
+
+.btn-violet {
+  background: linear-gradient(180deg, #9d74ff, #6d3fe0);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 0 #3b1d8f, 0 10px 24px -10px rgba(139,92,246,.7);
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn-violet:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+.btn-violet:active:not(:disabled) { transform: translateY(1px); }
+.btn-chrome {
+  background: linear-gradient(180deg, #f4f5f8, #b9bdc9);
+  color: #15151b; box-shadow: inset 0 1px 0 #fff, 0 1px 0 #6b6f7c;
+  transition: transform .15s ease, filter .15s ease;
+}
+.btn-chrome:hover { filter: brightness(1.06); transform: translateY(-1px); }
+
+:focus-visible { outline: 2px solid #b79bff; outline-offset: 3px; border-radius: 4px; }
+
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+@keyframes beam { 0%,100% { opacity: .55 } 50% { opacity: .95 } }
+@keyframes sweep { from { transform: translateX(-120%) skewX(-18deg) } to { transform: translateX(260%) skewX(-18deg) } }
+@keyframes rise { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+@keyframes pop { 0% { transform: scale(.6); opacity: 0 } 70% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
+.animate-floaty { animation: floaty 7s ease-in-out infinite; }
+.animate-beam { animation: beam 5s ease-in-out infinite; }
+.animate-rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.animate-pop { animation: pop .45s cubic-bezier(.2,.9,.3,1.2) both; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+.shine::after {
+  content: ""; position: absolute; inset: 0; width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  animation: sweep 5.5s ease-in-out infinite; pointer-events: none;
+}
+
+dialog { color: inherit; }
+dialog::backdrop { background: rgba(6,6,9,.82); backdrop-filter: blur(6px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
