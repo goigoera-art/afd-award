@@ -63,7 +63,7 @@ export default function AdminApp() {
   const [auth, setAuth] = useState<'loading' | 'no' | 'yes' | 'hidden'>('loading');
   const [res, setRes] = useState<Results | null>(null);
   const [cat, setCat] = useState<Catalog | null>(null);
-  const [tab, setTab] = useState<'results' | 'catalog'>('results');
+  const [tab, setTab] = useState<'results' | 'voters' | 'catalog'>('results');
   const [msg, setMsg] = useState('');
   const [rev, setRev] = useState(0);
 
@@ -124,7 +124,7 @@ export default function AdminApp() {
       {t.suspiciousIpGroups > 0 && <p className="mt-2 text-xs text-mute">Подозрительно: {t.suspiciousSessions} сессий приходят с {t.suspiciousIpGroups} адресов, где ≥3 входов. Это может быть общая сеть (школа, клуб, мобильный оператор).</p>}
 
       <div role="tablist" className="mt-8 flex gap-1 border-b border-line">
-        {([['results', 'Итоги'], ['catalog', 'Кандидаты и фото']] as const).map(([k, l]) => (
+        {([['results', 'Итоги'], ['voters', 'Кто за кого'], ['catalog', 'Кандидаты и фото']] as const).map(([k, l]) => (
           <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`px-5 py-3 text-sm font-semibold uppercase tracking-[.14em] ${tab === k ? 'border-b-2 border-violet text-white' : 'text-mute hover:text-white'}`}>{l}</button>
         ))}
       </div>
@@ -154,6 +154,8 @@ export default function AdminApp() {
           ))}
         </div>
       )}
+
+      {tab === 'voters' && <VotersTab rev={rev} />}
 
       {tab === 'catalog' && <CatalogTab cat={cat} act={act} rev={rev} />}
     </div>
@@ -255,5 +257,53 @@ function CatalogTab({ cat, act, rev }: { cat: Catalog; act: (fn: () => Promise<u
         </div>
       </section>
     </div>
+  );
+}
+
+interface VotersData { nominations: { id: string; title: string }[]; voters: { id: string; name: string; createdAt: string; ip: string; votes: Record<string, string> }[] }
+
+function VotersTab({ rev }: { rev: number }) {
+  const [data, setData] = useState<VotersData | null>(null);
+  const [q, setQ] = useState('');
+  const [err, setErr] = useState('');
+  useEffect(() => {
+    let live = true;
+    const load = () => call<VotersData>('/api/admin/voters').then((d) => live && setData(d)).catch((e) => live && setErr((e as Error).message));
+    load();
+    const t = setInterval(load, 15000);
+    return () => { live = false; clearInterval(t); };
+  }, [rev]);
+  if (err) return <p className="mt-6 text-[#ff9aa8]">{err}</p>;
+  if (!data) return <p className="mt-6 text-mute">Загрузка…</p>;
+  const list = data.voters.filter((v) => v.name.toLowerCase().includes(q.trim().toLowerCase()));
+  return (
+    <section className="mt-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Поиск по имени" aria-label="Поиск по имени" className="w-64 border border-line bg-ink px-3 py-2 text-sm outline-none focus:border-violet" />
+        <span className="text-xs text-mute">Участников: {list.length}. Видно только вам — публично голоса анонимны.</span>
+        <a href="/api/admin/export?type=voters" className="ml-auto border border-line px-4 py-2 text-xs font-semibold uppercase tracking-[.14em] hover:border-silver">CSV по людям</a>
+      </div>
+      <div className="mt-4 overflow-x-auto border border-line">
+        <table className="w-full min-w-[900px] text-left text-sm">
+          <thead className="bg-graphite text-[11px] uppercase tracking-[.12em] text-mute">
+            <tr>
+              <th className="sticky left-0 bg-graphite px-3 py-3">Имя</th>
+              <th className="px-3 py-3">Голосов</th>
+              {data.nominations.map((n) => <th key={n.id} className="px-3 py-3">{n.title}</th>)}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {list.map((v) => (
+              <tr key={v.id} className="hover:bg-graphite/60">
+                <td className="sticky left-0 bg-ink px-3 py-2.5 font-medium" title={`Вход: ${new Date(v.createdAt).toLocaleString('ru-RU')} · IP #${v.ip}`}>{v.name}</td>
+                <td className="px-3 py-2.5 tabular-nums text-silver">{Object.keys(v.votes).length}/{data.nominations.length}</td>
+                {data.nominations.map((n) => <td key={n.id} className="px-3 py-2.5 text-silver">{v.votes[n.id] ?? <span className="text-[#555563]">—</span>}</td>)}
+              </tr>
+            ))}
+            {list.length === 0 && <tr><td colSpan={data.nominations.length + 2} className="px-3 py-6 text-center text-mute">Пока никого нет</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
