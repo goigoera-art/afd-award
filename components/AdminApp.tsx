@@ -155,7 +155,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {tab === 'voters' && <VotersTab rev={rev} />}
+      {tab === 'voters' && <VotersTab rev={rev} act={act} />}
 
       {tab === 'catalog' && <CatalogTab cat={cat} act={act} rev={rev} />}
     </div>
@@ -262,7 +262,7 @@ function CatalogTab({ cat, act, rev }: { cat: Catalog; act: (fn: () => Promise<u
 
 interface VotersData { nominations: { id: string; title: string }[]; voters: { id: string; name: string; createdAt: string; ip: string; votes: Record<string, string> }[] }
 
-function VotersTab({ rev }: { rev: number }) {
+function VotersTab({ rev, act }: { rev: number; act: (fn: () => Promise<unknown>, ok: string) => Promise<void> }) {
   const [data, setData] = useState<VotersData | null>(null);
   const [q, setQ] = useState('');
   const [err, setErr] = useState('');
@@ -290,6 +290,7 @@ function VotersTab({ rev }: { rev: number }) {
               <th className="sticky left-0 bg-graphite px-3 py-3">Имя</th>
               <th className="px-3 py-3">Голосов</th>
               {data.nominations.map((n) => <th key={n.id} className="px-3 py-3">{n.title}</th>)}
+              <th className="px-3 py-3"><span className="sr-only">Действия</span></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-line">
@@ -298,9 +299,19 @@ function VotersTab({ rev }: { rev: number }) {
                 <td className="sticky left-0 bg-ink px-3 py-2.5 font-medium" title={`Вход: ${new Date(v.createdAt).toLocaleString('ru-RU')} · IP #${v.ip}`}>{v.name}</td>
                 <td className="px-3 py-2.5 tabular-nums text-silver">{Object.keys(v.votes).length}/{data.nominations.length}</td>
                 {data.nominations.map((n) => <td key={n.id} className="px-3 py-2.5 text-silver">{v.votes[n.id] ?? <span className="text-[#555563]">—</span>}</td>)}
+                <td className="px-3 py-2.5 text-right">
+                  <button
+                    aria-label={`Удалить аккаунт ${v.name}`}
+                    onClick={() => {
+                      const n = Object.keys(v.votes).length;
+                      if (!confirm(`Удалить аккаунт «${v.name}» и его голоса (${n})? Это нельзя отменить.`)) return;
+                      act(() => call(`/api/admin/voters/${v.id}`, { method: 'DELETE' }), `Аккаунт «${v.name}» удалён`);
+                    }}
+                    className="text-xs uppercase tracking-[.12em] text-mute hover:text-[#ff9aa8]">Удалить</button>
+                </td>
               </tr>
             ))}
-            {list.length === 0 && <tr><td colSpan={data.nominations.length + 2} className="px-3 py-6 text-center text-mute">Пока никого нет</td></tr>}
+            {list.length === 0 && <tr><td colSpan={data.nominations.length + 3} className="px-3 py-6 text-center text-mute">Пока никого нет</td></tr>}
           </tbody>
         </table>
       </div>
