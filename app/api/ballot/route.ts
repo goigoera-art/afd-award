@@ -2,7 +2,7 @@ import { NextRequest } from 'next/server';
 import { getDb, isVotingOpen } from '@/lib/db';
 import { json } from '@/lib/http';
 import { getVoter } from '@/lib/session';
-import { listPhotos } from '@/lib/photos';
+import { photoVersions } from '@/lib/photos';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     ),
     isVotingOpen(db),
   ]);
-  const photos = listPhotos();
+  const photos = await photoVersions();
   const nominations = noms.map((n, i) => {
     let list = cands
       .filter((c) => c.nomination_id === n.id)
