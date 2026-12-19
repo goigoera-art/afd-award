@@ -67,6 +67,7 @@ export const SEED_ENTITIES: SeedEntity[] = [
   e('obshenie-amiry-eliny-io', 'Общение Амиры Элины и Ио', 'event'),
   e('amir-naushniki', 'Амир сломал наушники', 'event'),
   e('mashina-adilya', 'Машина Адиля', 'event'),
+  e('syn-afd-plaza', 'сын афд плаза', 'event'),
   e('football', 'Футбол (рефери Ерасыл)', 'event'),
   e('dota-5x5', 'Дота 5 на 5', 'event'),
   // пары
@@ -92,7 +93,7 @@ export const SEED_NOMINATIONS: SeedNomination[] = [
     id: 'zavoz',
     title: 'Завоз года',
     tagline: 'Момент, который взорвал чат',
-    candidates: ['boy', 'mak', 'pominki-altaira', 'obshenie-amiry-eliny-io', 'amir-naushniki', 'mashina-adilya'],
+    candidates: ['boy', 'mak', 'pominki-altaira', 'obshenie-amiry-eliny-io', 'amir-naushniki', 'mashina-adilya', 'syn-afd-plaza'],
   },
   {
     id: 'pair',
