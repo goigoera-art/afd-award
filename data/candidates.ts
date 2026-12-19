@@ -65,6 +65,10 @@ export const SEED_ENTITIES: SeedEntity[] = [
   e('mak', 'МАК', 'event'),
   e('pominki-altaira', 'поминки альтаира', 'event'),
   e('obshenie-amiry-eliny-io', 'Общение Амиры Элины и Ио', 'event'),
+  e('amir-naushniki', 'Амир сломал наушники', 'event'),
+  e('mashina-adilya', 'Машина Адиля', 'event'),
+  e('football', 'Футбол (рефери Ерасыл)', 'event'),
+  e('dota-5x5', 'Дота 5 на 5', 'event'),
   // пары
   e('issay-alua', 'Иссай и Алуа', 'pair'),
   e('amir-kunai', 'Амир и Кунай', 'pair'),
@@ -88,7 +92,7 @@ export const SEED_NOMINATIONS: SeedNomination[] = [
     id: 'zavoz',
     title: 'Завоз года',
     tagline: 'Момент, который взорвал чат',
-    candidates: ['boy', 'mak', 'pominki-altaira', 'obshenie-amiry-eliny-io'],
+    candidates: ['boy', 'mak', 'pominki-altaira', 'obshenie-amiry-eliny-io', 'amir-naushniki', 'mashina-adilya'],
   },
   {
     id: 'pair',
@@ -131,6 +135,12 @@ export const SEED_NOMINATIONS: SeedNomination[] = [
     title: 'Дота 2 плеер года',
     tagline: 'Лучший на линии и в драфте',
     candidates: ['asad', 'erasyl', 'ernur', 'anuar'],
+  },
+  {
+    id: 'project',
+    title: 'Проект года',
+    tagline: 'Затея, о которой будут помнить',
+    candidates: ['boy', 'mak', 'football', 'dota-5x5'],
   },
 ];
 

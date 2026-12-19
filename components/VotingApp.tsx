@@ -250,7 +250,7 @@ export default function VotingApp() {
           <div className="grain absolute inset-0" aria-hidden="true" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-4 pb-14 pt-10 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:pb-20 lg:pt-16">
             <div>
-              <p className="animate-rise text-xs font-medium uppercase tracking-[.35em] text-violet">Ежегодная церемония · 9 номинаций</p>
+              <p className="animate-rise text-xs font-medium uppercase tracking-[.35em] text-violet">Ежегодная церемония · {nominations.length} номинаций</p>
               <h1 className="animate-rise mt-5 font-display text-[clamp(3.6rem,13vw,10.5rem)] font-bold uppercase leading-[.86] tracking-tight" style={{ animationDelay: '.08s' }}>
                 <span className="chrome-text block">AFD</span>
                 <span className="block text-white">Премия</span>
@@ -274,7 +274,7 @@ export default function VotingApp() {
           {/* Навигация по номинациям */}
           <div className="relative mx-auto max-w-7xl px-4 pb-10 sm:px-8">
             <h2 className="mb-4 text-xs font-medium uppercase tracking-[.3em] text-mute">Номинации</h2>
-            <ol className="grid grid-cols-3 gap-px border border-line bg-line sm:grid-cols-5 lg:grid-cols-9">
+            <ol className="grid grid-cols-3 gap-px border border-line bg-line sm:grid-cols-5">
               {nominations.map((n) => (
                 <li key={n.id} className="bg-graphite">
                   <a href={`#nom-${n.id}`} className="group relative flex h-full flex-col items-center gap-2 px-2 pb-3 pt-3 text-center transition hover:bg-plate">

@@ -246,6 +246,18 @@ const Dota = () => (
   </Frame>
 );
 
+const Project = () => (
+  <Frame>
+    <polygon points={star(120, 124, 84, 68, 10)} fill="url(#g-chrome)" {...stroke} />
+    <circle cx="120" cy="124" r="50" fill="#1b1b21" {...stroke} />
+    <circle cx="120" cy="124" r="36" fill="none" stroke="url(#g-violet)" strokeWidth="10" />
+    <path d="M104 126l12 12 22-28" fill="none" stroke="#fff" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M120 22v22" stroke="#c9ccd6" strokeWidth="4" strokeLinecap="round" />
+    <path d="M120 22h34l-8 9 8 9h-34Z" fill="url(#g-violet)" {...stroke} />
+    <rect x="86" y="214" width="68" height="10" rx="3" fill="url(#g-chrome)" {...stroke} />
+  </Frame>
+);
+
 export const NOMINATION_ART: Record<string, () => ReactNode> = {
   king: King,
   zavoz: Zavoz,
@@ -256,6 +268,7 @@ export const NOMINATION_ART: Record<string, () => ReactNode> = {
   afk: Afk,
   discord: Discord,
   dota: Dota,
+  project: Project,
 };
 
 export function NominationArt({ id, className = '' }: { id: string; className?: string }) {

@@ -7,7 +7,7 @@ const oswald = Oswald({ subsets: ['cyrillic', 'latin'], variable: '--font-oswald
 const onest = Onest({ subsets: ['cyrillic', 'latin'], variable: '--font-onest', display: 'swap' });
 
 const site = process.env.SITE_URL ?? 'http://localhost:3000';
-const desc = 'Ежегодная премия сообщества AFD. Выбери легенд своего сообщества: 9 номинаций, один голос в каждой.';
+const desc = 'Ежегодная премия сообщества AFD. Выбери легенд своего сообщества: 10 номинаций, один голос в каждой.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

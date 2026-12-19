@@ -1,7 +1,7 @@
 # AFD Премия — сайт голосования
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · PostgreSQL.
-Голосование по 9 номинациям, анонимные публичные голоса, защищённая админ-панель с результатами.
+Голосование по 10 номинациям, анонимные публичные голоса, защищённая админ-панель с результатами.
 
 ## Быстрый старт (локально)
 
@@ -97,7 +97,7 @@ npm run dev                       # http://localhost:3000
 
 ```
 app/                 страницы и API (api/ballot, session, votes, admin/*), /photos/[id]
-components/          VotingApp (публичный UI), AdminApp, Art (логотип, трофей, 9 иллюстраций, заглушки)
+components/          VotingApp (публичный UI), AdminApp, Art (логотип, трофей, 10 иллюстраций, заглушки)
 data/candidates.ts   центральный список номинаций и кандидатов
 data/photos/         фотографии (<id>.jpg|png|webp)
 db/migrations/       SQL-схема
