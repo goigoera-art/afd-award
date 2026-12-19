@@ -93,7 +93,7 @@ export const SEED_NOMINATIONS: SeedNomination[] = [
     id: 'zavoz',
     title: 'Завоз года',
     tagline: 'Момент, который взорвал чат',
-    candidates: ['boy', 'mak', 'pominki-altaira', 'obshenie-amiry-eliny-io', 'amir-naushniki', 'mashina-adilya', 'syn-afd-plaza'],
+    candidates: ['pominki-altaira', 'obshenie-amiry-eliny-io', 'amir-naushniki', 'mashina-adilya', 'syn-afd-plaza'],
   },
   {
     id: 'pair',
